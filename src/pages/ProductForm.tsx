@@ -17,7 +17,7 @@ const productSchema = z.object({
   name: z.string().min(1, 'Name is required'),
   description: z.string().optional(),
   category_id: z.number().optional().nullable(),
-  price_per_unit: z.number().min(0, 'Price must be positive'),
+  price_per_unit: z.number().min(0).optional().nullable(),
   price_per_kg: z.number().min(0).optional().nullable(),
   stock_quantity: z.number().min(0).optional(),
   stock_weight_kg: z.number().min(0).optional(),
@@ -25,6 +25,14 @@ const productSchema = z.object({
   barcode: z.string().optional(),
   low_stock_threshold: z.number().min(0).optional(),
   low_stock_threshold_kg: z.number().min(0).optional(),
+}).refine((data) => {
+  if (data.unit_type === 'quantity') {
+    return data.price_per_unit !== null && data.price_per_unit !== undefined;
+  }
+  return true;
+}, {
+  message: 'Price per unit is required for quantity-based products',
+  path: ['price_per_unit'],
 }).refine((data) => {
   if (data.unit_type === 'weight') {
     return data.price_per_kg !== null && data.price_per_kg !== undefined;
@@ -103,17 +111,37 @@ export function ProductForm() {
         }
       }
 
+      // Ensure price_per_unit is set for weight-based products (database requires NOT NULL)
+      // Clean up undefined values and ensure proper number conversion
+      const formData: ProductFormData = {
+        name: data.name,
+        description: data.description || undefined,
+        category_id: data.category_id || null,
+        unit_type: data.unit_type,
+        barcode: data.barcode || undefined,
+        price_per_unit: data.unit_type === 'weight' 
+          ? (data.price_per_kg ?? 0) 
+          : (data.price_per_unit ?? 0),
+        price_per_kg: data.unit_type === 'weight' ? data.price_per_kg : undefined,
+        stock_quantity: data.unit_type === 'quantity' ? (data.stock_quantity ?? 0) : undefined,
+        stock_weight_kg: data.unit_type === 'weight' ? (data.stock_weight_kg ?? 0) : undefined,
+        low_stock_threshold: data.unit_type === 'quantity' ? data.low_stock_threshold : undefined,
+        low_stock_threshold_kg: data.unit_type === 'weight' ? data.low_stock_threshold_kg : undefined,
+      };
+
+      console.log('Submitting product data:', formData);
+
       if (isEdit && id) {
         await updateProduct.mutateAsync({
           id: parseInt(id),
-          ...data,
+          ...formData,
           image_url: imageUrl || null,
         });
       } else {
         const newProduct = await createProduct.mutateAsync({
-          ...data,
+          ...formData,
           image_url: null,
-        } as ProductFormData);
+        });
         
         if (imageFile && newProduct) {
           imageUrl = await uploadProductImage(imageFile, newProduct.id);
@@ -153,7 +181,13 @@ export function ProductForm() {
 
       <Card>
         <CardContent>
-          <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+          <form onSubmit={handleSubmit(onSubmit, (errors) => {
+            console.error('Form validation errors:', errors);
+            const firstError = Object.values(errors)[0] as any;
+            if (firstError?.message) {
+              alert(`Validation Error: ${firstError.message}`);
+            }
+          })} className="space-y-6">
             <Input
               label="Product Name"
               {...register('name')}
@@ -170,7 +204,9 @@ export function ProductForm() {
 
             <Select
               label="Category"
-              {...register('category_id', { valueAsNumber: true })}
+              {...register('category_id', { 
+                setValueAs: (value) => value === '' ? null : Number(value)
+              })}
               options={categoryOptions}
             />
 
@@ -185,7 +221,9 @@ export function ProductForm() {
               <>
                 <Input
                   label="Price per Unit (₹)"
-                  {...register('price_per_unit', { valueAsNumber: true })}
+                  {...register('price_per_unit', { 
+                    setValueAs: (value) => value === '' || value === undefined ? undefined : Number(value)
+                  })}
                   type="number"
                   step="0.01"
                   required
@@ -193,12 +231,16 @@ export function ProductForm() {
                 />
                 <Input
                   label="Stock Quantity"
-                  {...register('stock_quantity', { valueAsNumber: true })}
+                  {...register('stock_quantity', { 
+                    setValueAs: (value) => value === '' || value === undefined ? undefined : Number(value)
+                  })}
                   type="number"
                 />
                 <Input
                   label="Low Stock Threshold"
-                  {...register('low_stock_threshold', { valueAsNumber: true })}
+                  {...register('low_stock_threshold', { 
+                    setValueAs: (value) => value === '' || value === undefined ? undefined : Number(value)
+                  })}
                   type="number"
                 />
               </>
@@ -206,7 +248,9 @@ export function ProductForm() {
               <>
                 <Input
                   label="Price per kg (₹)"
-                  {...register('price_per_kg', { valueAsNumber: true })}
+                  {...register('price_per_kg', { 
+                    setValueAs: (value) => value === '' || value === undefined ? undefined : Number(value)
+                  })}
                   type="number"
                   step="0.01"
                   required
@@ -214,13 +258,17 @@ export function ProductForm() {
                 />
                 <Input
                   label="Stock Weight (kg)"
-                  {...register('stock_weight_kg', { valueAsNumber: true })}
+                  {...register('stock_weight_kg', { 
+                    setValueAs: (value) => value === '' || value === undefined ? undefined : Number(value)
+                  })}
                   type="number"
                   step="0.001"
                 />
                 <Input
                   label="Low Stock Threshold (kg)"
-                  {...register('low_stock_threshold_kg', { valueAsNumber: true })}
+                  {...register('low_stock_threshold_kg', { 
+                    setValueAs: (value) => value === '' || value === undefined ? undefined : Number(value)
+                  })}
                   type="number"
                   step="0.001"
                 />

@@ -2,7 +2,7 @@
 // Dashboard Page
 // ============================================
 
-import { useDashboardStats } from '../hooks/useSales';
+import { useDashboardStats, useSales } from '../hooks/useSales';
 import { useCustomers } from '../hooks/useCustomers';
 import { Link } from 'react-router-dom';
 import { BuildingIcon, BoxIcon, TruckIcon, UsersIcon, MoneyIcon } from '../components/Icons';
@@ -10,8 +10,10 @@ import { BuildingIcon, BoxIcon, TruckIcon, UsersIcon, MoneyIcon } from '../compo
 export function Dashboard() {
   const { data: stats, isLoading: statsLoading } = useDashboardStats();
   const { data: customers, isLoading: customersLoading } = useCustomers();
+  const { data: sales, isLoading: salesLoading } = useSales();
 
   const totalCustomers = customers?.length || 0;
+  const recentSales = sales?.slice(0, 5) || [];
 
   return (
     <div className="space-y-8">
@@ -33,7 +35,23 @@ export function Dashboard() {
       </div>
 
       {/* Stats Grid */}
-      <div className="grid grid-cols-1 gap-4 sm:gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:gap-6 sm:grid-cols-2 lg:grid-cols-5">
+        <StatCard
+          title="Total Revenue"
+          value={stats?.total_revenue || 0}
+          subtext="All time"
+          icon={<MoneyIcon className="w-12 h-12 text-green-500" />}
+          loading={statsLoading}
+          isCurrency={true}
+        />
+        <StatCard
+          title="Total Expense"
+          value={stats?.total_expenses || 0}
+          subtext="All time"
+          icon={<MoneyIcon className="w-12 h-12 text-red-500" />}
+          loading={statsLoading}
+          isCurrency={true}
+        />
         <StatCard
           title="Today's Sales"
           value={stats?.total_sales_today || 0}
@@ -67,12 +85,58 @@ export function Dashboard() {
           </div>
           <p className="text-gray-600 text-sm mb-4">Latest customer sales and their status</p>
           <div className="space-y-3">
-            {statsLoading ? (
+            {salesLoading ? (
               <div className="text-center py-8 text-gray-400">Loading...</div>
-            ) : (
+            ) : recentSales.length === 0 ? (
               <div className="text-center py-8 text-gray-400">
                 No recent sales to display
               </div>
+            ) : (
+              <>
+                {recentSales.map((sale: any) => (
+                  <div
+                    key={sale.id}
+                    className="flex items-center justify-between p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors"
+                  >
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center gap-3">
+                        <div className="flex-1 min-w-0">
+                          <p className="text-sm font-semibold text-gray-900 truncate">
+                            {sale.products?.name || 'Unknown Product'}
+                          </p>
+                          <p className="text-xs text-gray-600 mt-1">
+                            {sale.customers?.name || 'Walk-in Customer'} • {new Date(sale.sale_date).toLocaleDateString('en-IN', {
+                              day: 'numeric',
+                              month: 'short',
+                              year: 'numeric'
+                            })}
+                          </p>
+                        </div>
+                        <div className="text-right flex-shrink-0">
+                          <p className="text-sm font-bold text-gray-900">
+                            ₹{sale.total_amount.toLocaleString('en-IN')}
+                          </p>
+                          <p className="text-xs text-gray-600">
+                            {sale.quantity
+                              ? `${sale.quantity} units`
+                              : sale.weight_kg
+                              ? `${sale.weight_kg} kg`
+                              : 'N/A'}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                ))}
+                {sales && sales.length > 5 && (
+                  <Link
+                    to="/sales"
+                    className="block mt-4 text-center text-sm text-blue-600 hover:text-blue-700 font-medium"
+                  >
+                    View all sales →
+                  </Link>
+                )}
+              </>
             )}
           </div>
         </div>
@@ -167,20 +231,29 @@ function StatCard({
   subtext,
   icon,
   loading,
+  isCurrency = false,
 }: {
   title: string;
   value: number;
   subtext?: string;
   icon: React.ReactNode;
   loading: boolean;
+  isCurrency?: boolean;
 }) {
+  const formatValue = (val: number) => {
+    if (isCurrency) {
+      return `₹${val.toLocaleString('en-IN')}`;
+    }
+    return val.toLocaleString('en-IN');
+  };
+
   return (
     <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-4 sm:p-6">
       <div className="flex items-start justify-between">
         <div className="flex-1 min-w-0">
           <p className="text-xs sm:text-sm font-medium text-gray-600 mb-2">{title}</p>
           <p className="text-2xl sm:text-3xl font-bold text-gray-900 mb-1">
-            {loading ? '...' : value.toLocaleString('en-IN')}
+            {loading ? '...' : formatValue(value)}
           </p>
           {subtext && (
             <p className="text-xs sm:text-sm text-gray-500">{subtext}</p>
