@@ -15,11 +15,11 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const variantStyles: Record<ButtonVariant, string> = {
-  primary: 'relative overflow-hidden bg-gradient-to-r from-orange-600 via-orange-600 to-orange-700 text-white hover:from-orange-700 hover:via-orange-600 hover:to-orange-800 focus:ring-orange-500 active:scale-[0.98] before:absolute before:inset-0 before:bg-gradient-to-r before:from-transparent before:via-white/20 before:to-transparent before:translate-x-[-100%] hover:before:translate-x-[100%] before:transition-transform before:duration-700',
-  secondary: 'relative overflow-hidden bg-gradient-to-r from-gray-200 via-gray-200 to-gray-300 text-gray-700 hover:from-gray-300 hover:via-gray-200 hover:to-gray-400 focus:ring-gray-500 active:scale-[0.98] before:absolute before:inset-0 before:bg-gradient-to-r before:from-transparent before:via-white/30 before:to-transparent before:translate-x-[-100%] hover:before:translate-x-[100%] before:transition-transform before:duration-700',
-  outline: 'relative overflow-hidden border-2 border-gray-300 text-gray-700 bg-gradient-to-r from-transparent via-gray-50 to-transparent hover:from-gray-50 hover:via-gray-100 hover:to-gray-50 focus:ring-gray-500 active:scale-[0.98] before:absolute before:inset-0 before:bg-gradient-to-r before:from-transparent before:via-gray-200/50 before:to-transparent before:translate-x-[-100%] hover:before:translate-x-[100%] before:transition-transform before:duration-700',
-  danger: 'relative overflow-hidden bg-gradient-to-r from-red-600 via-red-600 to-red-700 text-white hover:from-red-700 hover:via-red-600 hover:to-red-800 focus:ring-red-500 active:scale-[0.98] before:absolute before:inset-0 before:bg-gradient-to-r before:from-transparent before:via-white/20 before:to-transparent before:translate-x-[-100%] hover:before:translate-x-[100%] before:transition-transform before:duration-700',
-  ghost: 'relative overflow-hidden text-gray-700 bg-gradient-to-r from-transparent via-gray-50 to-transparent hover:from-gray-100 hover:via-gray-100 hover:to-gray-100 focus:ring-gray-500 active:scale-[0.98] before:absolute before:inset-0 before:bg-gradient-to-r before:from-transparent before:via-gray-200/40 before:to-transparent before:translate-x-[-100%] hover:before:translate-x-[100%] before:transition-transform before:duration-700',
+  primary: 'relative overflow-hidden bg-gradient-to-r from-orange-600 via-orange-600 to-orange-700 text-white hover:from-orange-700 hover:via-orange-600 hover:to-orange-800 focus:ring-orange-500 active:scale-[0.98] animate-pulse-subtle before:absolute before:inset-0 before:bg-gradient-to-r before:from-transparent before:via-white/20 before:to-transparent before:animate-shimmer hover:before:translate-x-[100%]',
+  secondary: 'relative overflow-hidden bg-gradient-to-r from-gray-200 via-gray-200 to-gray-300 text-gray-700 hover:from-gray-300 hover:via-gray-200 hover:to-gray-400 focus:ring-gray-500 active:scale-[0.98] animate-pulse-subtle before:absolute before:inset-0 before:bg-gradient-to-r before:from-transparent before:via-white/30 before:to-transparent before:animate-shimmer hover:before:translate-x-[100%]',
+  outline: 'relative overflow-hidden border-2 border-gray-300 text-gray-700 bg-gradient-to-r from-transparent via-gray-50 to-transparent hover:from-gray-50 hover:via-gray-100 hover:to-gray-50 focus:ring-gray-500 active:scale-[0.98] animate-pulse-subtle before:absolute before:inset-0 before:bg-gradient-to-r before:from-transparent before:via-gray-200/50 before:to-transparent before:animate-shimmer hover:before:translate-x-[100%]',
+  danger: 'relative overflow-hidden bg-gradient-to-r from-red-600 via-red-600 to-red-700 text-white hover:from-red-700 hover:via-red-600 hover:to-red-800 focus:ring-red-500 active:scale-[0.98] animate-pulse-subtle before:absolute before:inset-0 before:bg-gradient-to-r before:from-transparent before:via-white/20 before:to-transparent before:animate-shimmer hover:before:translate-x-[100%]',
+  ghost: 'relative overflow-hidden text-gray-700 bg-gradient-to-r from-transparent via-gray-50 to-transparent hover:from-gray-100 hover:via-gray-100 hover:to-gray-100 focus:ring-gray-500 active:scale-[0.98] animate-pulse-subtle before:absolute before:inset-0 before:bg-gradient-to-r before:from-transparent before:via-gray-200/40 before:to-transparent before:animate-shimmer hover:before:translate-x-[100%]',
 };
 
 const sizeStyles: Record<ButtonSize, string> = {
@@ -37,12 +37,13 @@ export function Button({
   children,
   ...props
 }: ButtonProps) {
-  const baseStyles = 'relative inline-flex items-center justify-center font-medium rounded-lg transition-all duration-300 ease-in-out focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none';
+  const baseStyles = 'relative inline-flex items-center justify-center font-medium rounded-lg transition-all duration-300 ease-in-out focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none disabled:animate-none';
+  const isDisabled = disabled || isLoading;
   
   return (
     <button
-      className={`${baseStyles} ${variantStyles[variant]} ${sizeStyles[size]} ${className}`}
-      disabled={disabled || isLoading}
+      className={`${baseStyles} ${variantStyles[variant]} ${sizeStyles[size]} ${isDisabled ? 'before:animate-none' : ''} ${className}`}
+      disabled={isDisabled}
       {...props}
     >
       <span className="relative z-10">
