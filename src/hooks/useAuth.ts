@@ -90,7 +90,7 @@ export function useLogin() {
 
 export function useSignUp() {
   return useMutation({
-    mutationFn: async ({ email, password, fullName }: { email: string; password: string; fullName?: string }) => {
+    mutationFn: async ({ email, password }: { email: string; password: string; fullName?: string }) => {
       const { data, error } = await supabase.auth.signUp({
         email,
         password,

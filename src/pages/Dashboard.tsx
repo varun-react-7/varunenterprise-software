@@ -3,17 +3,14 @@
 // ============================================
 
 import { useDashboardStats } from '../hooks/useSales';
-import { useLowStockProducts } from '../hooks/useProducts';
 import { useCustomers } from '../hooks/useCustomers';
 import { Link } from 'react-router-dom';
-import { BuildingIcon, BoxIcon, TruckIcon, UsersIcon, ChartIcon, WaterDropIcon, MoneyIcon } from '../components/Icons';
+import { BuildingIcon, BoxIcon, TruckIcon, UsersIcon, MoneyIcon } from '../components/Icons';
 
 export function Dashboard() {
   const { data: stats, isLoading: statsLoading } = useDashboardStats();
-  const { data: lowStockProducts, isLoading: lowStockLoading } = useLowStockProducts();
   const { data: customers, isLoading: customersLoading } = useCustomers();
 
-  const profit = (stats?.total_revenue || 0) - (stats?.total_expenses || 0);
   const totalCustomers = customers?.length || 0;
 
   return (

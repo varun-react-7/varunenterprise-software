@@ -2,7 +2,8 @@
 // Modal Component
 // ============================================
 
-import { HTMLAttributes, ReactNode, useEffect } from 'react';
+import type { HTMLAttributes, ReactNode } from 'react';
+import { useEffect } from 'react';
 import { XIcon } from '../Icons';
 
 interface ModalProps extends HTMLAttributes<HTMLDivElement> {

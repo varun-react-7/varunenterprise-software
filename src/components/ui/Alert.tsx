@@ -2,7 +2,7 @@
 // Alert Component
 // ============================================
 
-import { HTMLAttributes, ReactNode } from 'react';
+import type { HTMLAttributes, ReactNode } from 'react';
 
 type AlertVariant = 'success' | 'error' | 'warning' | 'info';
 

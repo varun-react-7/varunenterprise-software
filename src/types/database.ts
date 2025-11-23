@@ -141,15 +141,16 @@ export interface BulkInsertCustomersParams {
 export interface ProductFormData {
   name: string;
   description?: string;
-  category_id?: number;
+  category_id?: number | null;
   price_per_unit: number;
-  price_per_kg?: number;
+  price_per_kg?: number | null;
   stock_quantity?: number;
   stock_weight_kg?: number;
   unit_type: UnitType;
   barcode?: string;
   low_stock_threshold?: number;
   low_stock_threshold_kg?: number;
+  image_url?: string | null;
 }
 
 export interface CustomerFormData {

@@ -2,7 +2,7 @@
 // Loading Spinner Component
 // ============================================
 
-import { HTMLAttributes } from 'react';
+import type { HTMLAttributes } from 'react';
 
 type SpinnerSize = 'sm' | 'md' | 'lg';
 

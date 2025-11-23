@@ -129,8 +129,8 @@ export function Products() {
       ) : (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {filteredProducts.map((product) => (
-            <Card key={product.id} className="hover:shadow-md transition-shadow">
-              <CardContent padding="sm">
+            <Card key={product.id} className="hover:shadow-md transition-shadow" padding="sm">
+              <CardContent>
               {product.image_url && product.image_url.trim() !== '' && (
                 <img
                   src={product.image_url}

@@ -5,7 +5,7 @@
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useUserRole, useLogout } from '../hooks/useAuth';
-import { HomeIcon, UsersIcon, BoxIcon, MoneyIcon, FolderIcon, BuildingIcon, LogoutIcon, MenuIcon, XIcon } from './Icons';
+import { HomeIcon, UsersIcon, BoxIcon, MoneyIcon, FolderIcon, LogoutIcon, MenuIcon, XIcon } from './Icons';
 
 export function Layout({ children }: { children: React.ReactNode }) {
   const location = useLocation();
