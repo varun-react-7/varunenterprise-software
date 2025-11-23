@@ -19,12 +19,12 @@ export function Dashboard() {
     <div className="space-y-8">
       {/* Header Section */}
       <div className="space-y-4">
-        <div className="flex items-center gap-3 text-gray-500">
+        {/* <div className="flex items-center gap-3 text-gray-500">
           <BuildingIcon className="w-4 h-4 sm:w-5 sm:h-5" />
           <h1 className="text-base sm:text-lg font-medium">Company Dashboard</h1>
-        </div>
+        </div> */}
         <div className="flex items-center gap-3 sm:gap-4">
-          <div className="w-10 h-10 sm:w-12 sm:h-12 bg-blue-500 rounded-lg flex items-center justify-center flex-shrink-0">
+          <div className="w-10 h-10 sm:w-12 sm:h-12 bg-orange-900 rounded-lg flex items-center justify-center flex-shrink-0">
             <BuildingIcon className="w-6 h-6 sm:w-7 sm:h-7 text-white" />
           </div>
           <div className="min-w-0">
@@ -56,21 +56,21 @@ export function Dashboard() {
           title="Today's Sales"
           value={stats?.total_sales_today || 0}
           subtext={`${stats?.total_sales_today || 0} this week`}
-          icon={<BoxIcon className="w-12 h-12 text-blue-500" />}
+          icon={<BoxIcon className="w-12 h-12 text-orange-500" />}
           loading={statsLoading}
         />
         <StatCard
           title="Active Orders"
           value={stats?.total_sales_today || 0}
           subtext={`${stats?.total_sales_today || 0} completed`}
-          icon={<TruckIcon className="w-12 h-12 text-blue-500" />}
+          icon={<TruckIcon className="w-12 h-12 text-orange-500" />}
           loading={statsLoading}
         />
         <StatCard
           title="Total Customers"
           value={totalCustomers}
           subtext={`${totalCustomers} total`}
-          icon={<UsersIcon className="w-12 h-12 text-blue-500" />}
+          icon={<UsersIcon className="w-12 h-12 text-orange-500" />}
           loading={customersLoading}
         />
       </div>
@@ -80,7 +80,7 @@ export function Dashboard() {
         {/* Recent Orders */}
         <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
           <div className="flex items-center gap-3 mb-4">
-            <BoxIcon className="w-6 h-6 text-blue-500" />
+            <BoxIcon className="w-6 h-6 text-orange-500" />
             <h3 className="text-xl font-bold text-gray-900">Recent Sales</h3>
           </div>
           <p className="text-gray-600 text-sm mb-4">Latest customer sales and their status</p>
@@ -131,7 +131,7 @@ export function Dashboard() {
                 {sales && sales.length > 5 && (
                   <Link
                     to="/sales"
-                    className="block mt-4 text-center text-sm text-blue-600 hover:text-blue-700 font-medium"
+                    className="block mt-4 text-center text-sm text-orange-600 hover:text-orange-700 font-medium"
                   >
                     View all sales →
                   </Link>
@@ -192,30 +192,30 @@ export function Dashboard() {
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <Link
           to="/sales/new"
-          className="p-6 bg-white rounded-xl shadow-sm border border-gray-200 hover:shadow-md hover:border-blue-300 transition-all"
+          className="p-6 bg-white rounded-xl shadow-sm border border-gray-200 hover:shadow-md hover:border-orange-300 transition-all"
         >
-          <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-3">
-            <MoneyIcon className="w-6 h-6 text-blue-600" />
+          <div className="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center mb-3">
+            <MoneyIcon className="w-6 h-6 text-orange-600" />
           </div>
           <h3 className="text-lg font-semibold text-gray-900">Create Sale</h3>
           <p className="text-sm text-gray-600 mt-1">Record a new sale</p>
         </Link>
         <Link
           to="/products/new"
-          className="p-6 bg-white rounded-xl shadow-sm border border-gray-200 hover:shadow-md hover:border-blue-300 transition-all"
+          className="p-6 bg-white rounded-xl shadow-sm border border-gray-200 hover:shadow-md hover:border-orange-300 transition-all"
         >
-          <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-3">
-            <BoxIcon className="w-6 h-6 text-blue-600" />
+          <div className="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center mb-3">
+            <BoxIcon className="w-6 h-6 text-orange-600" />
           </div>
           <h3 className="text-lg font-semibold text-gray-900">Add Product</h3>
           <p className="text-sm text-gray-600 mt-1">Add a new product</p>
         </Link>
         <Link
           to="/customers/new"
-          className="p-6 bg-white rounded-xl shadow-sm border border-gray-200 hover:shadow-md hover:border-blue-300 transition-all"
+          className="p-6 bg-white rounded-xl shadow-sm border border-gray-200 hover:shadow-md hover:border-orange-300 transition-all"
         >
-          <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-3">
-            <UsersIcon className="w-6 h-6 text-blue-600" />
+          <div className="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center mb-3">
+            <UsersIcon className="w-6 h-6 text-orange-600" />
           </div>
           <h3 className="text-lg font-semibold text-gray-900">Add Customer</h3>
           <p className="text-sm text-gray-600 mt-1">Add a new customer</p>

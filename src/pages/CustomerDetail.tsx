@@ -27,7 +27,7 @@ export function CustomerDetail() {
         <h1 className="text-3xl font-bold text-gray-900">{customer.name}</h1>
         <Link
           to={`/customers/${customer.id}/edit`}
-          className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+          className="px-4 py-2 bg-orange-600 text-white rounded-lg hover:bg-orange-700"
         >
           Edit
         </Link>

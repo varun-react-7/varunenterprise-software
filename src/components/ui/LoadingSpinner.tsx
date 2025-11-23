@@ -26,7 +26,7 @@ export function LoadingSpinner({
   return (
     <div className={`flex flex-col items-center justify-center ${className}`} {...props}>
       <svg
-        className={`animate-spin ${sizeStyles[size]} text-blue-600`}
+        className={`animate-spin ${sizeStyles[size]} text-orange-600`}
         xmlns="http://www.w3.org/2000/svg"
         fill="none"
         viewBox="0 0 24 24"
