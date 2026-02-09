@@ -5,7 +5,8 @@
 import { useDashboardStats, useSales } from '../hooks/useSales';
 import { useCustomers } from '../hooks/useCustomers';
 import { Link } from 'react-router-dom';
-import { BuildingIcon, BoxIcon, TruckIcon, UsersIcon, MoneyIcon } from '../components/Icons';
+import {  BoxIcon, TruckIcon, UsersIcon, MoneyIcon, ChartPieIcon } from '../components/Icons';
+import { LoadingSpinner } from '../components/ui';
 
 export function Dashboard() {
   const { data: stats, isLoading: statsLoading } = useDashboardStats();
@@ -25,11 +26,11 @@ export function Dashboard() {
         </div> */}
         <div className="flex items-center gap-3 sm:gap-4">
           <div className="w-10 h-10 sm:w-12 sm:h-12 bg-orange-900 rounded-lg flex items-center justify-center flex-shrink-0">
-            <BuildingIcon className="w-6 h-6 sm:w-7 sm:h-7 text-white" />
+            <ChartPieIcon className="w-6 h-6 sm:w-7 sm:h-7 text-white" />
           </div>
           <div className="min-w-0">
-            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 truncate">Varun Enterprise</h2>
-            <p className="text-sm sm:text-base text-gray-600 mt-1">Manage your business operations</p>
+            <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 truncate">Dashboard</h2>
+            {/* <p className="text-sm sm:text-base text-gray-600 mt-1">Manage your business operations</p> */}
           </div>
         </div>
       </div>
@@ -86,7 +87,9 @@ export function Dashboard() {
           <p className="text-gray-600 text-sm mb-4">Latest customer sales and their status</p>
           <div className="space-y-3">
             {salesLoading ? (
-              <div className="text-center py-8 text-gray-400">Loading...</div>
+              <div className="flex justify-center py-8">
+                <LoadingSpinner size="md" />
+              </div>
             ) : recentSales.length === 0 ? (
               <div className="text-center py-8 text-gray-400">
                 No recent sales to display
@@ -233,7 +236,7 @@ function StatCard({
   loading,
   isCurrency = false,
 }: {
-  title: string;
+  title: string;  
   value: number;
   subtext?: string;
   icon: React.ReactNode;
@@ -252,7 +255,7 @@ function StatCard({
       <div className="flex items-start justify-between">
         <div className="flex-1 min-w-0">
           <p className="text-xs sm:text-sm font-medium text-gray-600 mb-2">{title}</p>
-          <p className="text-2xl sm:text-3xl font-bold text-gray-900 mb-1">
+          <p className="text-2xl sm:text-3xl font-bold text-orange-900 mb-1">
             {loading ? '...' : formatValue(value)}
           </p>
           {subtext && (

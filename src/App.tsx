@@ -16,6 +16,9 @@ import { CustomerDetail } from './pages/CustomerDetail';
 import { Sales } from './pages/Sales';
 import { SaleForm } from './pages/SaleForm';
 import { Categories } from './pages/Categories';
+import { useLocation } from 'react-router-dom';
+import { AnimatePresence } from 'framer-motion';
+import { PageTransition } from './components/PageTransition';
 import { Expenses } from './pages/Expenses';
 
 const queryClient = new QueryClient({
@@ -26,6 +29,30 @@ const queryClient = new QueryClient({
     },
   },
 });
+
+function InnerRoutes() {
+  const location = useLocation();
+  
+  return (
+    <AnimatePresence mode="wait">
+      <Routes location={location} key={location.pathname}>
+        <Route path="/dashboard" element={<PageTransition><Dashboard /></PageTransition>} />
+        <Route path="/products" element={<PageTransition><Products /></PageTransition>} />
+        <Route path="/products/new" element={<PageTransition><ProductForm /></PageTransition>} />
+        <Route path="/products/:id/edit" element={<PageTransition><ProductForm /></PageTransition>} />
+        <Route path="/customers" element={<PageTransition><Customers /></PageTransition>} />
+        <Route path="/customers/new" element={<PageTransition><CustomerForm /></PageTransition>} />
+        <Route path="/customers/:id" element={<PageTransition><CustomerDetail /></PageTransition>} />
+        <Route path="/customers/:id/edit" element={<PageTransition><CustomerForm /></PageTransition>} />
+        <Route path="/sales" element={<PageTransition><Sales /></PageTransition>} />
+        <Route path="/sales/new" element={<PageTransition><SaleForm /></PageTransition>} />
+        <Route path="/categories" element={<PageTransition><Categories /></PageTransition>} />
+        <Route path="/expenses" element={<PageTransition><Expenses /></PageTransition>} />
+        <Route path="/" element={<Navigate to="/dashboard" replace />} />
+      </Routes>
+    </AnimatePresence>
+  );
+}
 
 function App() {
   return (
@@ -38,21 +65,7 @@ function App() {
             element={
               <ProtectedRoute>
                 <Layout>
-                  <Routes>
-                    <Route path="/dashboard" element={<Dashboard />} />
-                    <Route path="/products" element={<Products />} />
-                    <Route path="/products/new" element={<ProductForm />} />
-                    <Route path="/products/:id/edit" element={<ProductForm />} />
-                    <Route path="/customers" element={<Customers />} />
-                    <Route path="/customers/new" element={<CustomerForm />} />
-                    <Route path="/customers/:id" element={<CustomerDetail />} />
-                    <Route path="/customers/:id/edit" element={<CustomerForm />} />
-                    <Route path="/sales" element={<Sales />} />
-                    <Route path="/sales/new" element={<SaleForm />} />
-                    <Route path="/categories" element={<Categories />} />
-                    <Route path="/expenses" element={<Expenses />} />
-                    <Route path="/" element={<Navigate to="/dashboard" replace />} />
-                  </Routes>
+                  <InnerRoutes />
                 </Layout>
               </ProtectedRoute>
             }
